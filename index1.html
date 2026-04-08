@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرجع اللغوي التفاعلي - الخبير التربوي</title>
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #159895;
+            --accent: #eb455f;
+            --bg: #fdfdfd;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            background-color: var(--bg);
+        }
+
+        /* القائمة الجانبية على اليمين */
+        .sidebar {
+            width: 300px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .sidebar h2 {
+            padding: 25px;
+            font-size: 1.2rem;
+            text-align: center;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            margin: 0;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .menu-item {
+            padding: 18px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-right: 6px solid transparent;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .menu-item:hover { background: var(--secondary); }
+        .menu-item.active { background: var(--secondary); border-right: 6px solid var(--accent); }
+
+        /* منطقة المحتوى */
+        .main-content { flex: 1; padding: 40px; overflow-y: auto; scroll-behavior: smooth; }
+        .section { display: none; max-width: 950px; margin: 0 auto; }
+        .section.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h1 { color: var(--primary); border-bottom: 4px solid var(--accent); display: inline-block; padding-bottom: 8px; margin-bottom: 40px; }
+        
+        /* كارت الجزئية المنفصلة */
+        .part-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .part-title {
+            background: var(--primary);
+            color: white;
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .expert-explanation {
+            background: #f0f9ff;
+            border-right: 5px solid var(--secondary);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .expert-explanation h4 { margin-top: 0; color: #000; }
+        .explanation-item { margin-bottom: 12px; line-height: 1.7; display: flex; align-items: flex-start; }
+        .explanation-item::before { content: "🔹"; margin-left: 10px; }
+
+        .example-list h5 { color: var(--accent); margin-bottom: 10px; font-size: 1rem; }
+        
+        .example-item {
+            background: #fff;
+            border: 1px dashed var(--secondary);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .example-item:hover { background: #f4ffff; border-style: solid; transform: scale(1.01); }
+        .audio-btn { color: var(--secondary); font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>فهرس الدروس</h2>
+        <div class="menu-item active" onclick="showSection('sec1')">القابلية (Able vs Capable)</div>
+        <div class="menu-item" onclick="showSection('sec2')">الاتجاهات (Along / Across / Through)</div>
+        <div class="menu-item" onclick="showSection('sec3')">الفخر (Proud / Take Pride)</div>
+        <div class="menu-item" onclick="showSection('sec4')">العمل (Mission / Job / Work)</div>
+        <div class="menu-item" onclick="showSection('sec5')">الاتفاق (Agree Prepositions)</div>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="sec1" class="section active">
+            <h1>القدرة والإمكانية</h1>
+            
+            <div class="part-card">
+                <div class="part-title">Able to</div>
+                <div class="expert-explanation">
+                    <h4>التفسير اللغوي المتخصص:</h4>
+                    <div class="explanation-item">تستخدم لوصف "النجاح" في القيام بفعل محدد في موقف معين وليس مجرد مهارة عامة.</div>
+                    <div class="explanation-item">من الناحية القواعدية، يجب أن يتبعها فعل في "المصدر المجرد" (Infinitive) حصراً.</div>
+                    <div class="explanation-item">غالباً ما تستخدم في صيغة المستقبل (Will be able to) لأن كلمة Can لا تملك صيغة مستقبل.</div>
+                </div>
+                <div class="example-list">
+                    <h5>ثلاثة أمثلة (اضغط للاستماع):</h5>
+                    <div class="example-item" onclick="speak('She was able to open the locked door.')">She was able to open the locked door. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Will you be able to finish this tonight?')">Will you be able to finish this tonight? <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('I am able to swim across the lake.')">I am able to swim across the lake. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+
+            <div class="part-card">
+                <div class="part-title">Capable of</div>
+                <div class="expert-explanation">
+                    <h4>التفسير اللغوي المتخصص:</h4>
+                    <div class="explanation-item">تشير إلى "الإمكانية القصوى" أو السعة (Capacity) التي يمتلكها الشخص أو الشيء.</div>
+                    <div class="explanation-item">قواعدياً، ترتبط دائماً بحرف الجر (of) ويتبعها اسم أو فعل ينتهي بـ (ing).</div>
+                    <div class="explanation-item">تستخدم عادة لوصف الصفات الدائمة أو القدرات الفنية والميكانيكية المتقدمة.</div>
+                </div>
+                <div class="example-list">
+                    <h5>ثلاثة أمثلة (اضغط للاستماع):</h5>
+                    <div class="example-item" onclick="speak('The jet is capable of supersonic speeds.')">The jet is capable of supersonic speeds. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('He is capable of managing large projects.')">He is capable of managing large projects. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Our team is capable of winning the trophy.')">Our team is capable of winning the trophy. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec2" class="section">
+            <h1>حروف الجر المكانية</h1>
+            
+            <div class="part-card">
+                <div class="part-title">Along</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">تعني التحرك في خط مستقيم موازٍ لشيء له طول (مثل حافة أو حدود).</div>
+                    <div class="explanation-item">لا تتضمن عملية "قطع" أو "عبور" للشيء بل البقاء بجانبه.</div>
+                    <div class="explanation-item">تستخدم لغوياً لوصف توزيع الأشياء على طول المسار (مثل الأشجار على جانبي الطريق).</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('We walked along the river bank.')">We walked along the river bank. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Rows of houses were built along the street.')">Rows of houses were built along the street. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('The cat ran along the top of the wall.')">The cat ran along the top of the wall. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+
+            <div class="part-card">
+                <div class="part-title">Across</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">تعني العبور من جانب (أ) إلى جانب (ب) فوق سطح يتميز بالاتساع.</div>
+                    <div class="explanation-item">تستخدم مع المسطحات مثل الشوارع، الجسور، والمحيطات.</div>
+                    <div class="explanation-item">لغوياً، توحي بالحركة فوق الشيء وليس داخله.</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('They flew across the Atlantic Ocean.')">They flew across the Atlantic Ocean. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Can you swim across the pool?')">Can you swim across the pool? <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('The dog ran across the road safely.')">The dog ran across the road safely. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+            
+            <div class="part-card">
+                <div class="part-title">Through</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">تعني الدخول من جهة والخروج من الأخرى لشيء له عمق أو حجم (ثلاثي الأبعاد).</div>
+                    <div class="explanation-item">تستخدم مع الغابات، الأنفاق، والزجاج، وحتى الحشود البشرية.</div>
+                    <div class="explanation-item">لغوياً، توحي بوجود "عوائق" أو "وسط" يتم اختراقه من الداخل.</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('Light passes through the window.')">Light passes through the window. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('We drove through the long tunnel.')">We drove through the long tunnel. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('He walked through the thick forest.')">He walked through the thick forest. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec3" class="section">
+            <h1>الفخر والاعتزاز</h1>
+            
+            <div class="part-card">
+                <div class="part-title">Proud of / to</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">كلمة Proud هي "صفة" تصف شعور الشخص بالرضا عن نفسه أو غيره.</div>
+                    <div class="explanation-item">تستخدم (of) إذا تبعها اسم، وتستخدم (to) إذا تبعها فعل في المصدر.</div>
+                    <div class="explanation-item">تستخدم للتعبير عن الفخر بالإنجازات أو الانتماء.</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('I am proud of my daughter.')">I am proud of my daughter. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('He is proud to be an engineer.')">He is proud to be an engineer. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('We are proud of winning the award.')">We are proud of winning the award. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+
+            <div class="part-card">
+                <div class="part-title">Take pride in</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">كلمة Pride هنا "اسم" والتركيب بالكامل فعل اصطلاحي يعني "الاعتزاز بـ".</div>
+                    <div class="explanation-item">ترتبط دائماً بحرف الجر (in) حصراً، ولا يصح استخدام (of).</div>
+                    <div class="explanation-item">تعبر عن الاهتمام الشديد بالجودة أو المظهر بشكل مستمر.</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('She takes pride in her cooking.')">She takes pride in her cooking. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Artists take pride in their work.')">Artists take pride in their work. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('He takes pride in keeping his car clean.')">He takes pride in keeping his car clean. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec4" class="section">
+            <h1>المهنة والمهام</h1>
+            
+            <div class="part-card">
+                <div class="part-title">Mission</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">هي مهمة "هادفة" وغالباً ما تكون ذات طابع رسمي أو ديني أو عسكري.</div>
+                    <div class="explanation-item">تركز على "الهدف" النهائي المراد تحقيقه وليس الجهد اليومي.</div>
+                    <div class="explanation-item">تستخدم في الشركات لوصف "رؤية" المؤسسة وهدفها السامي (Mission Statement).</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('The mission was completed successfully.')">The mission was completed successfully. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Our mission is to provide clean water.')">Our mission is to provide clean water. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('The astronaut began his mission to Mars.')">The astronaut began his mission to Mars. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+
+            <div class="part-card">
+                <div class="part-title">Job</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">اسم معدود (Countable) يشير إلى الوظيفة التي يقوم بها الشخص مقابل أجر.</div>
+                    <div class="explanation-item">تستخدم للإشارة إلى "عمل محدد" أو مهمة صغيرة مكلف بها (Tasks).</div>
+                    <div class="explanation-item">يمكن جمعها (Jobs) للإشارة إلى تعدد المهن أو المهام.</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('I am looking for a full-time job.')">I am looking for a full-time job. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Great job on your presentation today.')">Great job on your presentation today. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('He has several jobs to do around the house.')">He has several jobs to do around the house. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+
+            <div class="part-card">
+                <div class="part-title">Work</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">اسم غير معدود (Uncountable) يشير للجهد البدني أو الذهني المبذول عامة.</div>
+                    <div class="explanation-item">تستخدم للإشارة إلى "مكان العمل" (I'm at work).</div>
+                    <div class="explanation-item">تستخدم كفعل بمعنى "يعمل" أو "يؤدي وظيفة".</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('He has a lot of work to finish.')">He has a lot of work to finish. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('What time do you go to work?')">What time do you go to work? <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('The engine does not work properly.')">The engine does not work properly. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sec5" class="section">
+            <h1>حروف الجر مع Agree</h1>
+            
+            <div class="part-card">
+                <div class="part-title">Agree with</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">تستخدم عندما يتوافق رأيك مع "شخص آخر" تماماً.</div>
+                    <div class="explanation-item">تستخدم أيضاً مع الأفكار أو النظريات أو التصريحات.</div>
+                    <div class="explanation-item">يمكن أن تعني أيضاً أن الطعام "يناسب" صحة الشخص (Food agrees with me).</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('I agree with you 100 percent.')">I agree with you 100 percent. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('I don\'t agree with his political views.')">I don't agree with his political views. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Spicy food does not agree with me.')">Spicy food does not agree with me. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+
+            <div class="part-card">
+                <div class="part-title">Agree to</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">تعني "الموافقة" أو "القبول" بفعل شيء ما (Action).</div>
+                    <div class="explanation-item">تستخدم مع المقترحات، الطلبات، أو الشروط الرسمية.</div>
+                    <div class="explanation-item">يأتي بعدها دائماً الفعل في المصدر (Infinitive).</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('She agreed to help me with my homework.')">She agreed to help me with my homework. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('Did they agree to our terms?')">Did they agree to our terms? <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('The manager agreed to meet us.')">The manager agreed to meet us. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+
+            <div class="part-card">
+                <div class="part-title">Agree on / about</div>
+                <div class="expert-explanation">
+                    <div class="explanation-item">تستخدم عندما يتوصل طرفان أو أكثر إلى قرار مشترك بشأن "موضوع" معين.</div>
+                    <div class="explanation-item">تستخدم بكثرة في المفاوضات المالية والزمنية (تاريخ، سعر، خطة).</div>
+                    <div class="explanation-item">توحي بوجود نقاش سبق الاتفاق.</div>
+                </div>
+                <div class="example-list">
+                    <div class="example-item" onclick="speak('We finally agreed on a price for the car.')">We finally agreed on a price for the car. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('They couldn\'t agree about which movie to watch.')">They couldn't agree about which movie to watch. <span class="audio-btn">🔊</span></div>
+                    <div class="example-item" onclick="speak('The committee agreed on the new rules.')">The committee agreed on the new rules. <span class="audio-btn">🔊</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showSection(id) {
+            // إخفاء كافة الأقسام
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // إظهار القسم المختار
+            document.getElementById(id).classList.add('active');
+            
+            // تحديث تصميم القائمة الجانبية
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // العودة لأعلى الصفحة عند التنقل
+            document.querySelector('.main-content').scrollTop = 0;
+        }
+
+        function speak(text) {
+            // إلغاء أي نطق حالي فوراً
+            window.speechSynthesis.cancel();
+            
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.lang = 'en-US'; // النطق الأمريكي
+            msg.rate = 0.85;    // سرعة واضحة للتعليم
+            msg.pitch = 1.0;
+            window.speechSynthesis.speak(msg);
+        }
+    </script>
+</body>
+</html>
